@@ -1,0 +1,59 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Monthly updates that Renovate merges itself once every check passes (README.md, Dependencies).",
+    "GitHub starts scheduled runs hours late, so the window is the whole 1st (UTC). Renovate's default limits are 2 new PRs an hour and 10 open at once, counting those that wait for a person. Either could hold an update for another month, so both are 0, which means none.",
+    "Every update but a security update carries [skip release], so its merge publishes nothing (release.yml). A security update carries [SECURITY] #patch and releases a patch version, since the binaries bundle the locked packages."
+  ],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "schedule": ["* * 1 * *"],
+  "updateNotScheduled": true,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "platformAutomerge": false,
+  "automergeType": "pr",
+  "rebaseWhen": "behind-base-branch",
+  "commitMessageSuffix": "[skip release]",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["* * 1 * *"]
+  },
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "7 days",
+    "commitMessageSuffix": "[SECURITY] #patch"
+  },
+  "packageRules": [
+    {
+      "description": "Every minor, patch, pin, and digest update in one PR, merged once its checks pass.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "groupName": "monthly updates",
+      "automerge": true
+    },
+    {
+      "description": "ruff and ty share a PR of their own, since a new release can report code that passed before and would hold up the rest.",
+      "matchDepNames": ["ruff", "ty"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "ruff and ty"
+    },
+    {
+      "description": "uv refreshes the lock file under its own seven days ([tool.uv] exclude-newer in pyproject.toml), which Renovate cannot age.",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Renovate never merges a major. Each has its own PR, unless its packages share a group.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Python's next minor in .python-version and the workflows, in one PR that a person merges.",
+      "matchDepNames": ["python"],
+      "groupName": "Python",
+      "automerge": false,
+      "prBodyNotes": ["The formula template, the test matrix, and the ruff and ty settings in `pyproject.toml` name the Python version too, and `licenses/` holds the license page of each. Renovate does not change them."]
+    }
+  ]
+}

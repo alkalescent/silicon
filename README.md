@@ -204,10 +204,21 @@ The CLI consists of the following modules:
    - A trusted publisher on PyPI for `release.yml` with the `pypi` environment, and one on TestPyPI for `pr.yml` with the `testpypi` environment
    - A `homebrew-tap` repository under the same owner
    - A `HOMEBREW_TAP_TOKEN` secret holding a token that can push to that repository
+8. To have Renovate update the dependencies, add the ID and the private key of a GitHub App that is installed on the repository as the secrets `RENOVATE_APP_ID` and `RENOVATE_APP_PRIVATE_KEY`. The App needs [these permissions](https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app)
 
 ## 📚 Dependencies
 
 - `typer`: Modern CLI framework
+
+[Renovate](https://docs.renovatebot.com/) keeps the packages and the GitHub Actions current. `.github/workflows/renovate.yml` runs it daily, after each run that passes on one of its branches, and on dispatch. It uses a GitHub App's token (the secrets `RENOVATE_APP_ID` and `RENOVATE_APP_PRIVATE_KEY`), and ends with a notice until both exist. `renovate.json` holds the rules:
+
+- **Schedule**: pull requests open on the 1st of the month (UTC), and rebase and merge on any day
+- **Release Age**: a release waits 7 days, also in a lock refresh (`exclude-newer` in `pyproject.toml`)
+- **Renovate Merges**: minor, patch, and digest updates of the Actions and nuitka in one pull request, ruff and ty in another, and the monthly `uv.lock` refresh, each once every check passes
+- **A Person Merges**: majors, and Python's next minor, whose pull request names the places Renovate does not change
+- **Lock Refresh**: the packages `pyproject.toml` names without an exact version (typer among them) get no routine pull request of their own, and move here with everything they bring in
+- **Checks**: Test, Smoke Binary, and Smoke Homebrew. The jobs that hold a write token or TestPyPI access skip Renovate's branches
+- **Releases**: an update's commit ends with `[skip release]`, so merging it publishes no version, and the next release carries it. A security update releases a patch version, and needs the repository's Dependabot alerts on
 
 ## 📄 License
 
