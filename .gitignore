@@ -208,3 +208,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Written by scripts/build.sh
+cli.dist/
+nuitka-report.xml
+THIRD_PARTY_NOTICES.txt
