@@ -75,9 +75,10 @@ class TestNotices:
             for name in ("libssl.so.3", "libuuid.so.1", "libz.so.1", "libzstd.so.1")
         )
         inside = '<included_dll name="libnew.so.1" package="typer" />'
+        program = '<included_dll name="cli.dll" package="" reason="main binary" />'
         outside = '<included_dll name="libnew.so.1" package="" />'
 
-        result, text = run_script(tmp_path, libraries=known + inside)
+        result, text = run_script(tmp_path, libraries=known + inside + program)
         assert result.returncode == 0, result.stderr
         assert "Copyright (C) 2007 Theodore Ts'o" in text
         assert "Copyright (c) Meta Platforms, Inc." in text

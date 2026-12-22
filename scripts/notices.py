@@ -52,11 +52,12 @@ def notices(report: Path) -> str:
             file.read_text(encoding="utf-8").strip() for file in files
         )
 
-    # A library inside a package comes under that package's license
+    # A library inside a package comes under that package's license, and the
+    # portable file for Windows holds this program itself as a library
     libraries = {
         library.get("name", "")
         for library in root.iter("included_dll")
-        if not library.get("package")
+        if not library.get("package") and library.get("reason") != "main binary"
     }
     print("Native libraries:", *sorted(libraries))
     for library in sorted(libraries):
