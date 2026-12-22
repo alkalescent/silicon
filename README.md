@@ -52,24 +52,22 @@ Love this tool? Your support means the world! ❤️
 ### Homebrew (macOS/Linux)
 
 ```bash
-brew tap alkalescent/tap
-brew install silicon
+brew install alkalescent/tap/silicon
 ```
+
+Use the full name: `silicon` alone is a different program in Homebrew's own catalog.
 
 ### PyPI (Recommended)
 
 ```bash
-uv pip install silicon
+uv tool install silicon
 ```
 
-After installation, use either the command directly or as a Python module:
+Then check the command. If your shell does not find it, run `uv tool update-shell` and open a new terminal.
 
 ```bash
-# Direct command
+silicon version
 silicon --help
-
-# As Python module (if direct command not in PATH)
-uv run python -m silicon --help
 ```
 
 ### From Source
@@ -80,16 +78,17 @@ Clone the repository and install in development mode:
 git clone https://github.com/alkalescent/silicon.git
 cd silicon
 make install DEV=1  # Install with dev dependencies
+uv run silicon --help
 ```
 
 ### Pre-built Binaries
 
 Download from [GitHub Releases](https://github.com/alkalescent/silicon/releases):
 
-| Variant | Description | Startup | Format |
-|---------|-------------|---------|--------|
-| **Portable** | Single file, no installation needed | ~10 sec | `silicon-{os}-portable` |
-| **Fast** | Optimized for speed | ~1 sec | `silicon-{os}-fast.tar.gz` |
+| Variant | Description | Format |
+|---------|-------------|--------|
+| **Portable** | Single file that unpacks itself to a temporary folder at each start | `silicon-{os}-portable` (`.exe` on Windows) |
+| **Fast** | Folder that starts without unpacking | `silicon-{os}-fast.tar.gz` |
 
 > **Note**: In the filenames and commands, replace `{os}` with your operating system (e.g., `linux`, `macos`). The examples below use `linux`. For Windows, you may need to use a tool like 7-Zip to extract `.tar.gz` archives.
 
@@ -107,16 +106,17 @@ tar -xzf silicon-linux-fast.tar.gz
 
 ### Build from Source
 
-Build your own binaries using [Nuitka](https://nuitka.net/):
+Build your own binaries using [Nuitka](https://nuitka.net/), which needs a C compiler:
 
 ```bash
 git clone https://github.com/alkalescent/silicon.git
 cd silicon
+make install DEV=1  # Install with dev dependencies, which include Nuitka
 
-# Build portable (single file, slower startup)
+# Build portable, a single file: ./silicon
 MODE=onefile make build
 
-# Build fast (directory, faster startup)
+# Build fast, a folder: ./cli.dist/silicon
 MODE=standalone make build
 ```
 
@@ -207,4 +207,4 @@ The CLI consists of the following modules:
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](LICENSE) for details.
