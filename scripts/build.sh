@@ -12,6 +12,12 @@ MODE="${MODE:-standalone}"
 uv run --locked python -m nuitka \
   --mode="${MODE}" \
   --output-filename="${NAME}" \
+  --report=nuitka-report.xml \
   --remove-output \
   --assume-yes-for-downloads \
   "src/${NAME//-/_}/cli.py"
+
+# The licenses go into the folder, or beside a portable file
+NOTICES=THIRD_PARTY_NOTICES.txt
+if [ "${MODE}" = standalone ]; then NOTICES="cli.dist/${NOTICES}"; fi
+uv run --locked python scripts/notices.py nuitka-report.xml "${NOTICES}"

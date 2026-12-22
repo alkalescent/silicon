@@ -212,3 +212,5 @@ The CLI consists of the following modules:
 ## 📄 License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+The pre-built binaries also hold software from other projects. Its licenses are in `cli.dist/THIRD_PARTY_NOTICES.txt` for the fast variant, and in the `.licenses.txt` file next to each portable file on the releases page.
