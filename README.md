@@ -187,16 +187,20 @@ The CLI consists of the following modules:
 
 ## 📖 Using as a Template
 
-1. Fork or clone this repository
-2. Replace `silicon` with your project name in:
-   - `pyproject.toml` (name, scripts, URLs, `version-file`, and the wheel's `packages`)
+1. Fork or clone this repository, and give your copy your project's name: the workflows use the repository's name for the package, the binaries, and the formula
+2. Replace `silicon` with your project name, and `alkalescent` with your GitHub account, in:
+   - `pyproject.toml` (name, scripts, URLs, `version-file`, and the wheel's `packages`), where `authors` needs your name too
    - `src/silicon/` directory name
-   - Imports in source files
-   - README.md
-3. Replace the addresses in the Support table with your own, or delete the table and `assets/qr_*.png` (the QR Codes job regenerates the images from the table on every pull request)
-4. Add your own functionality in `tools.py` and `cli.py`
-5. Update tests accordingly
-6. To publish releases, set up:
+   - Imports in source files and tests
+   - `.gitignore` (the generated `_version.py`)
+   - README.md and AGENTS.md
+
+   A directory or an import cannot have a hyphen, so the code of `my-tool` goes in `src/my_tool/`. `git grep -nE 'silicon|alkalescent' -- ':!uv.lock'` lists what is left.
+3. Run `make install DEV=1`, which also updates `uv.lock`. The checks stop with an error until that file has your project's name
+4. Replace the addresses in the Support table with your own, or delete the table and `assets/qr_*.png` (the QR Codes job regenerates the images from the table on every pull request)
+5. Add your own functionality in `tools.py` and `cli.py`
+6. Update the tests to match, including `tests/smoke.py` and the `test do` block of `.github/templates/formula.rb.template`, which run or look for `hello` and `goodbye`
+7. To publish releases, set up:
    - A trusted publisher on PyPI for `release.yml` with the `pypi` environment, and one on TestPyPI for `pr.yml` with the `testpypi` environment
    - A `homebrew-tap` repository under the same owner
    - A `HOMEBREW_TAP_TOKEN` secret holding a token that can push to that repository
