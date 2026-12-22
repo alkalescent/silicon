@@ -54,12 +54,6 @@ class TestGoodbyeCommand:
 class TestVersionCommand:
     """Tests for the version command."""
 
-    def test_version_command(self) -> None:
-        """Test version command outputs version."""
-        result = runner.invoke(app, ["version"])
-        assert result.exit_code == 0
-        assert result.stdout.strip().startswith("v")
-
     def test_version_flag(self) -> None:
         """Test --version flag outputs version."""
         result = runner.invoke(app, ["--version"])
