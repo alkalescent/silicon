@@ -1,4 +1,4 @@
-"""Tests for the EXPECTED_VERSION check in tests/smoke.py."""
+"""Tests for the package name and EXPECTED_VERSION in tests/smoke.py."""
 
 import sys
 
@@ -7,6 +7,12 @@ import smoke
 
 # Stands in for the CLI: prints v1.2.3 whatever arguments follow
 FAKE_CLI = [sys.executable, "-c", "print('v1.2.3')"]
+
+
+def test_package_name_with_hyphens(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test a project's hyphens are underscores in the name to import."""
+    monkeypatch.setattr(smoke, "get_project_name", lambda: "dry-ice")
+    assert smoke.get_package_name() == "dry_ice"
 
 
 class TestSmokeVersion:
