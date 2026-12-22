@@ -68,13 +68,19 @@ class TestNotices:
         assert text == ""
 
     def test_native_libraries(self, tmp_path: Path) -> None:
-        """Test only a library from outside the packages needs a known license."""
-        known = '<included_dll name="libssl.so.3" package="" />'
+        """Test a library outside the packages has its text, or stops the build."""
+        # Python's page has the texts for libssl and libz, but not for libzstd
+        known = "".join(
+            f'<included_dll name="{name}" package="" />'
+            for name in ("libssl.so.3", "libuuid.so.1", "libz.so.1", "libzstd.so.1")
+        )
         inside = '<included_dll name="libnew.so.1" package="typer" />'
         outside = '<included_dll name="libnew.so.1" package="" />'
 
-        result, _ = run_script(tmp_path, libraries=known + inside)
+        result, text = run_script(tmp_path, libraries=known + inside)
         assert result.returncode == 0, result.stderr
+        assert "Copyright (C) 2007 Theodore Ts'o" in text
+        assert "Copyright (c) Meta Platforms, Inc." in text
 
         result, _ = run_script(tmp_path, libraries=known + outside)
         assert result.returncode == 1

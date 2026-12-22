@@ -12,7 +12,8 @@ import xml.etree.ElementTree as ET
 from importlib.metadata import distribution
 from pathlib import Path
 
-# Holds Doc/license.rst of CPython's source, one file for each minor version
+# Holds Doc/license.rst of CPython's source, one file for each minor version,
+# and one file for each native library that needs a text of its own
 LICENSES = Path(__file__).resolve().parents[1] / "licenses"
 
 # typer's copy of Click has its license beside the code, not in .dist-info
@@ -22,8 +23,9 @@ LICENSE_FILE = re.compile(
 
 # Libraries that Python's page covers, or whose licenses ask for no notice with
 # a binary (bzip2, liblzma, SQLite, and Microsoft's C runtime)
-KNOWN_LIBRARY = re.compile(
-    r"(lib)?(python|crypto|ssl|ffi|expat|mpdec|z|bz2|lzma|sqlite3|vcruntime)", re.I
+COVERED_LIBRARY = re.compile(
+    r"(lib)?(python|crypto|ssl|ffi|expat|mpdec|z|bz2|lzma|sqlite3|vcruntime)(?![a-z])",
+    re.I,
 )
 
 
@@ -57,9 +59,14 @@ def notices(report: Path) -> str:
         if not library.get("package")
     }
     print("Native libraries:", *sorted(libraries))
-    unknown = [name for name in sorted(libraries) if not KNOWN_LIBRARY.match(name)]
-    if unknown:
-        sys.exit(f"No license text for {', '.join(unknown)}")
+    for library in sorted(libraries):
+        if COVERED_LIBRARY.match(library):
+            continue
+        name = library.partition(".")[0]
+        file = LICENSES / f"{name}.txt"
+        if not file.is_file():
+            sys.exit(f"No license text for {library}")
+        texts[name] = file.read_text(encoding="utf-8")
 
     if root.get("mode") == "onefile":
         # A portable file unpacks itself with the zstd code that Nuitka carries
