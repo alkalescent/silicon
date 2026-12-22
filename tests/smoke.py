@@ -27,8 +27,8 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, check=True)
 
 
-def get_package_name() -> str:
-    """Get package name from pyproject.toml."""
+def get_project_name() -> str:
+    """Get the project's name, which is also its command, from pyproject.toml."""
     # Assumes Python 3.11+ for tomllib
     current_path = Path(__file__).resolve().parent
     while current_path != current_path.parent:
@@ -39,6 +39,11 @@ def get_package_name() -> str:
             return data["project"]["name"]
         current_path = current_path.parent
     raise RuntimeError("Could not find pyproject.toml in parent directories.")
+
+
+def get_package_name() -> str:
+    """Get the name to import, which has "_" where the project's name has "-"."""
+    return get_project_name().replace("-", "_")
 
 
 def test_version(cmd: list[str]) -> None:
@@ -119,8 +124,7 @@ def test_imports() -> None:
 def main() -> None:
     """Run smoke tests."""
     # Command can be passed as args (e.g., "./binary" or "package")
-    package = get_package_name()
-    cmd = sys.argv[1:] if len(sys.argv) > 1 else [str(package)]
+    cmd = sys.argv[1:] or [get_project_name()]
 
     print(f"Running smoke tests with: {' '.join(cmd)}")
     try:

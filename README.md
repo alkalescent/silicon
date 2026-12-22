@@ -52,24 +52,22 @@ Love this tool? Your support means the world! ❤️
 ### Homebrew (macOS/Linux)
 
 ```bash
-brew tap alkalescent/tap
-brew install silicon
+brew install alkalescent/tap/silicon
 ```
+
+Use the full name: `silicon` alone is a different program in Homebrew's own catalog.
 
 ### PyPI (Recommended)
 
 ```bash
-uv pip install silicon
+uv tool install silicon
 ```
 
-After installation, use either the command directly or as a Python module:
+Then check the command. If your shell does not find it, run `uv tool update-shell` and open a new terminal.
 
 ```bash
-# Direct command
+silicon version
 silicon --help
-
-# As Python module (if direct command not in PATH)
-uv run python -m silicon --help
 ```
 
 ### From Source
@@ -80,16 +78,17 @@ Clone the repository and install in development mode:
 git clone https://github.com/alkalescent/silicon.git
 cd silicon
 make install DEV=1  # Install with dev dependencies
+uv run silicon --help
 ```
 
 ### Pre-built Binaries
 
 Download from [GitHub Releases](https://github.com/alkalescent/silicon/releases):
 
-| Variant | Description | Startup | Format |
-|---------|-------------|---------|--------|
-| **Portable** | Single file, no installation needed | ~10 sec | `silicon-{os}-portable` |
-| **Fast** | Optimized for speed | ~1 sec | `silicon-{os}-fast.tar.gz` |
+| Variant | Description | Format |
+|---------|-------------|--------|
+| **Portable** | Single file that unpacks itself to a temporary folder at each start | `silicon-{os}-portable` (`.exe` on Windows) |
+| **Fast** | Folder that starts without unpacking | `silicon-{os}-fast.tar.gz` |
 
 > **Note**: In the filenames and commands, replace `{os}` with your operating system (e.g., `linux`, `macos`). The examples below use `linux`. For Windows, you may need to use a tool like 7-Zip to extract `.tar.gz` archives.
 
@@ -107,16 +106,17 @@ tar -xzf silicon-linux-fast.tar.gz
 
 ### Build from Source
 
-Build your own binaries using [Nuitka](https://nuitka.net/):
+Build your own binaries using [Nuitka](https://nuitka.net/), which needs a C compiler:
 
 ```bash
 git clone https://github.com/alkalescent/silicon.git
 cd silicon
+make install DEV=1  # Install with dev dependencies, which include Nuitka
 
-# Build portable (single file, slower startup)
+# Build portable, a single file: ./silicon
 MODE=onefile make build
 
-# Build fast (directory, faster startup)
+# Build fast, a folder: ./cli.dist/silicon
 MODE=standalone make build
 ```
 
@@ -187,16 +187,20 @@ The CLI consists of the following modules:
 
 ## 📖 Using as a Template
 
-1. Fork or clone this repository
-2. Replace `silicon` with your project name in:
-   - `pyproject.toml` (name, scripts, URLs, `version-file`, and the wheel's `packages`)
+1. Fork or clone this repository, and give your copy your project's name: the workflows use the repository's name for the package, the binaries, and the formula
+2. Replace `silicon` with your project name, and `alkalescent` with your GitHub account, in:
+   - `pyproject.toml` (name, scripts, URLs, `version-file`, and the wheel's `packages`), where `authors` needs your name too
    - `src/silicon/` directory name
-   - Imports in source files
-   - README.md
-3. Replace the addresses in the Support table with your own, or delete the table and `assets/qr_*.png` (the QR Codes job regenerates the images from the table on every pull request)
-4. Add your own functionality in `tools.py` and `cli.py`
-5. Update tests accordingly
-6. To publish releases, set up:
+   - Imports in source files and tests
+   - `.gitignore` (the generated `_version.py`)
+   - README.md and AGENTS.md
+
+   A directory or an import cannot have a hyphen, so the code of `my-tool` goes in `src/my_tool/`. `git grep -nE 'silicon|alkalescent' -- ':!uv.lock'` lists what is left.
+3. Run `make install DEV=1`, which also updates `uv.lock`. The checks stop with an error until that file has your project's name
+4. Replace the addresses in the Support table with your own, or delete the table and `assets/qr_*.png` (the QR Codes job regenerates the images from the table on every pull request)
+5. Add your own functionality in `tools.py` and `cli.py`
+6. Update the tests to match, including `tests/smoke.py` and the `test do` block of `.github/templates/formula.rb.template`, which run or look for `hello` and `goodbye`
+7. To publish releases, set up:
    - A trusted publisher on PyPI for `release.yml` with the `pypi` environment, and one on TestPyPI for `pr.yml` with the `testpypi` environment
    - A `homebrew-tap` repository under the same owner
    - A `HOMEBREW_TAP_TOKEN` secret holding a token that can push to that repository
@@ -207,4 +211,4 @@ The CLI consists of the following modules:
 
 ## 📄 License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](LICENSE) for details.
