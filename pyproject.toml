@@ -43,7 +43,17 @@ packages = ["src/silicon"]
 silicon = "silicon.cli:app"
 
 [dependency-groups]
-dev = ["nuitka[onefile]", "ordered-set", "pytest", "pytest-cov", "pytest-xdist", "qrcode[pil]", "ruff", "ty"]
+# ruff, ty, and nuitka are exact versions: a new ruff can restyle code that
+# `make lint` checks, a new ty can report new findings, and a new nuitka builds
+# the release's binaries, so each arrives as its own update instead of riding
+# along with a lock refresh.
+dev = ["nuitka[onefile]==4.4.3", "ordered-set", "pytest", "pytest-cov", "pytest-xdist", "qrcode[pil]", "ruff==0.17.7", "ty==1.4.0"]
+
+[tool.uv]
+# uv resolves to versions that have been out for at least 7 days, so a lock
+# refresh, which takes the newest version of every package, leaves time for a
+# hijacked or broken release to be found and pulled.
+exclude-newer = "7 days"
 
 [tool.pytest.ini_options]
 addopts = "-n auto"
