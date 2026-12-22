@@ -43,7 +43,7 @@ packages = ["src/silicon"]
 silicon = "silicon.cli:app"
 
 [dependency-groups]
-dev = ["nuitka", "ordered-set", "packaging", "pytest", "pytest-cov", "pytest-xdist", "qrcode[pil]", "ruff", "ty"]
+dev = ["nuitka[onefile]", "ordered-set", "packaging", "pytest", "pytest-cov", "pytest-xdist", "qrcode[pil]", "ruff", "ty"]
 
 [tool.pytest.ini_options]
 addopts = "-n auto"
