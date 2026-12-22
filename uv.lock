@@ -475,7 +475,7 @@ requires-dist = [{ name = "typer", specifier = ">=0.20.1" }]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "nuitka", extras = ["onefile"] },
+    { name = "nuitka", extras = ["onefile"], specifier = "==4.4.3" },
     { name = "ordered-set" },
     { name = "pytest" },
     { name = "pytest-cov" },
