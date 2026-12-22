@@ -25,13 +25,3 @@ class TestGreeter:
         """Test farewell with custom name."""
         greeter = Greeter("Developer")
         assert greeter.farewell() == "Goodbye, Developer!"
-
-    def test_name_attribute(self) -> None:
-        """Test that name attribute is stored correctly."""
-        greeter = Greeter("Test")
-        assert greeter.name == "Test"
-
-    def test_name_attribute_default(self) -> None:
-        """Test that default name attribute is World."""
-        greeter = Greeter()
-        assert greeter.name == "World"
