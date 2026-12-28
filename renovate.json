@@ -13,7 +13,6 @@
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
   "platformAutomerge": false,
-  "automergeType": "pr",
   "rebaseWhen": "behind-base-branch",
   "commitMessageSuffix": "[skip release]",
   "lockFileMaintenance": {
@@ -53,7 +52,7 @@
       "matchDepNames": ["python"],
       "groupName": "Python",
       "automerge": false,
-      "prBodyNotes": ["The formula template, the test matrix, and the ruff and ty settings in `pyproject.toml` name the Python version too, and `licenses/` holds the license page of each. Renovate does not change them."]
+      "prBodyNotes": ["The formula template and the test matrix name the Python version too, and `licenses/` holds the license page of each. Renovate does not change them."]
     }
   ]
 }
