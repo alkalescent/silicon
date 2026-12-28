@@ -158,7 +158,6 @@ jobs:
         FILE: ${{ github.event.repository.name }}-${{ matrix.artifact_suffix }}
       run: |
         mv ${{ github.event.repository.name }}${{ matrix.binary_name }} "$FILE"
-        chmod +x "$FILE" || true
         mv THIRD_PARTY_NOTICES.txt "$FILE.licenses.txt"
       shell: bash
     
@@ -222,7 +221,7 @@ jobs:
     name: Release
     # The binary smoke gates the upload; publish stays ahead of smoke-pypi,
     # which installs what publish uploaded
-    needs: [version, build-portable, build-fast, smoke-binary]
+    needs: [version, smoke-binary]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
