@@ -189,7 +189,7 @@ The CLI consists of the following modules:
 
 1. Fork or clone this repository, and give your copy your project's name: the workflows use the repository's name for the package, the binaries, and the formula
 2. Replace `silicon` with your project name, and `alkalescent` with your GitHub account, in:
-   - `pyproject.toml` (name, scripts, URLs, `version-file`, and the wheel's `packages`), where `authors` needs your name too
+   - `pyproject.toml` (name, scripts, URLs, and `version-file`), where `authors` needs your name too
    - `src/silicon/` directory name
    - Imports in source files and tests
    - `.gitignore` (the generated `_version.py`)

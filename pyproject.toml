@@ -35,9 +35,6 @@ source = "vcs"
 [tool.hatch.build.hooks.vcs]
 version-file = "src/silicon/_version.py"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/silicon"]
-
 [project.scripts]
 # Entry point command uses package name from [project].name
 silicon = "silicon.cli:app"
