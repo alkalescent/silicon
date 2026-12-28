@@ -17,7 +17,7 @@ make cov       # pytest with coverage (threshold enforced)
 ## Running Checks Locally
 
 ```bash
-make ci DEV=1          # install deps (frozen lockfile, requires uv)
+make ci                # install deps (frozen lockfile, requires uv)
 make lint              # lint + format check
 make type              # type check (ty)
 make test              # unit tests only

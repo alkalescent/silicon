@@ -1,13 +1,9 @@
-# DEV=1 includes dev dependencies
-UV_SYNC := uv sync $(if $(DEV),--dev,--no-dev)
-UV_SYNC_FROZEN := uv sync --frozen $(if $(DEV),--dev,--no-dev)
-
-.PHONY: install ci lint type format smoke test cov build clean qr help all
+.PHONY: install ci lint type format smoke test cov build clean qr help
 
 help:
 	@echo "Available targets:"
-	@echo "  install - Install dependencies (DEV=1 for dev deps)"
-	@echo "  ci      - Install with frozen lock file (DEV=1 for dev deps)"
+	@echo "  install - Install dependencies"
+	@echo "  ci      - Install with frozen lock file"
 	@echo "  lint    - Run ruff linter and formatter check"
 	@echo "  type    - Run type checker (ty)"
 	@echo "  format  - Run ruff formatter"
@@ -17,13 +13,12 @@ help:
 	@echo "  build   - Build binary with Nuitka"
 	@echo "  qr      - Generate QR codes for donation addresses"
 	@echo "  clean   - Remove build artifacts"
-	@echo "  all     - Build, smoke test, test with coverage, generate QR codes, and format"
 
 install:
-	$(UV_SYNC)
+	uv sync
 
 ci:
-	$(UV_SYNC_FROZEN)
+	uv sync --frozen
 
 lint:
 	uv run --locked ruff check .
@@ -56,5 +51,3 @@ clean:
 	rm -f nuitka-report.xml THIRD_PARTY_NOTICES.txt
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 	find . -type d -name .pytest_cache -exec rm -rf {} + 2>/dev/null || true
-
-all: build smoke cov qr format

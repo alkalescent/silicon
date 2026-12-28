@@ -27,7 +27,7 @@ def main(
     """A Python CLI hello world template."""
 
 
-@app.command(help="Say hello to someone.")
+@app.command()
 def hello(
     name: Annotated[str, typer.Option("--name", "-n", help="Name to greet")] = "World",
 ) -> None:
@@ -36,7 +36,7 @@ def hello(
     typer.echo(greeter.greet())
 
 
-@app.command(help="Say goodbye to someone.")
+@app.command()
 def goodbye(
     name: Annotated[
         str, typer.Option("--name", "-n", help="Name to bid farewell")

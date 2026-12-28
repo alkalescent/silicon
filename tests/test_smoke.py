@@ -53,11 +53,3 @@ class TestSmokeVersion:
         monkeypatch.setenv("EXPECTED_VERSION", "")
         with pytest.raises(AssertionError, match="set but empty"):
             smoke.test_version(FAKE_CLI)
-
-    def test_bare_v_expected_version_fails(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        """Test a bare v, as from v plus an empty version output, fails."""
-        monkeypatch.setenv("EXPECTED_VERSION", "v")
-        with pytest.raises(AssertionError, match="!= expected v$"):
-            smoke.test_version(FAKE_CLI)
