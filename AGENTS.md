@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repo is a Python CLI hello world template (`silicon/`) — a minimal example for building command-line tools with typer, including test setup, CI, and Nuitka binary builds.
+This repo is a Python CLI hello world template (`silicon/`): a minimal example for building command-line tools with typer, including test setup, CI, and Nuitka binary builds.
 
 ## CI Checks
 
@@ -28,11 +28,11 @@ make format            # auto-fix lint + format
 
 ## Project Structure
 
-- `src/silicon/` — core CLI module (Greeter, CLI app)
-- `tests/` — pytest unit tests and smoke tests
-- `scripts/` — utility scripts (build, QR codes)
-- `pyproject.toml` — project config, dependencies, and tool settings
-- `Makefile` — build/test/lint commands
+- `src/silicon/`: core CLI module (Greeter, CLI app)
+- `tests/`: pytest unit tests and smoke tests
+- `scripts/`: utility scripts (build, QR codes)
+- `pyproject.toml`: project config, dependencies, and tool settings
+- `Makefile`: build/test/lint commands
 
 ## Key Conventions
 
