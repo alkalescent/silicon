@@ -195,9 +195,9 @@ The CLI consists of the following modules:
    - `.gitignore` (the generated `_version.py`)
    - README.md and AGENTS.md
 
-   A directory or an import cannot have a hyphen, so the code of `my-tool` goes in `src/my_tool/`. `git grep -nE 'silicon|alkalescent' -- ':!uv.lock'` lists what is left.
+   An import cannot have a hyphen, so the code of `my-tool` goes in `src/my_tool/`. `git grep -nE 'silicon|alkalescent' -- ':!uv.lock'` lists what is left.
 3. Run `make install`, which also updates `uv.lock`. The checks stop with an error until that file has your project's name
-4. Replace the addresses in the Support table with your own, or delete the table and `assets/qr_*.png` (the QR Codes job regenerates the images from the table on every pull request)
+4. Replace the addresses in the Support table with your own, or delete the table and `assets/qr_*.png` (the QR Codes job regenerates the images from the table on every pull request except Renovate's)
 5. Add your own functionality in `tools.py` and `cli.py`
 6. Update the tests to match, including `tests/smoke.py` and the `test do` block of `.github/templates/formula.rb.template`, which run or look for `hello` and `goodbye`
 7. To publish releases, set up:
