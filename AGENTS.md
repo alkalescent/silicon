@@ -34,7 +34,7 @@ make format            # auto-fix lint + format
 
 - `src/silicon/`: core CLI module (Greeter, CLI app)
 - `tests/`: pytest unit tests and smoke tests
-- `scripts/`: utility scripts (build, QR codes)
+- `scripts/`: utility scripts (build, QR codes, version)
 - `pyproject.toml`: project config, dependencies, and tool settings
 - `Makefile`: build/test/lint commands
 
@@ -44,4 +44,4 @@ make format            # auto-fix lint + format
 - **Type checker**: `ty` (astral, not mypy)
 - **Linter/Formatter**: `ruff`
 - **Test runner**: `pytest` with `pytest-xdist` (`-n auto`) and `pytest-cov`
-- **Python version**: 3.13
+- **Python version**: 3.13 or later (CI tests 3.13 and 3.15, the release binaries use the one in `.python-version`)
