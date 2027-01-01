@@ -91,6 +91,12 @@ class TestVersionCommand:
         finally:
             importlib.reload(silicon)
 
+    def test_version_command(self) -> None:
+        """Test version command outputs version."""
+        result = runner.invoke(app, ["version"])
+        assert result.exit_code == 0
+        assert result.stdout.strip().startswith("v")
+
 
 class TestHelpCommand:
     """Tests for help output."""

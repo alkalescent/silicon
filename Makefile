@@ -1,4 +1,4 @@
-.PHONY: install ci lint type format smoke test cov build clean qr help
+.PHONY: install ci lint type format smoke test cov build clean qr help all
 
 help:
 	@echo "Available targets:"
@@ -13,6 +13,7 @@ help:
 	@echo "  build   - Build binary with Nuitka"
 	@echo "  qr      - Generate QR codes for donation addresses"
 	@echo "  clean   - Remove build artifacts"
+	@echo "  all     - Build, smoke test, test with coverage, generate QR codes, and format"
 
 install:
 	uv sync
@@ -51,3 +52,5 @@ clean:
 	rm -f nuitka-report.xml THIRD_PARTY_NOTICES.txt
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 	find . -type d -name .pytest_cache -exec rm -rf {} + 2>/dev/null || true
+
+all: build smoke cov qr format
