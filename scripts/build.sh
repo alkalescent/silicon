@@ -14,6 +14,9 @@ MODE="${MODE:-standalone}"
 # are the lists of both and the lexer for Python, which a traceback uses.
 # Nuitka turns link-time optimization on by itself for a program this small,
 # and the compiler would then need more memory and time.
+# Nuitka would also fetch two programs without a checksum and run them in the
+# build: ccache on macOS and Dependency Walker on Windows. The last two options
+# keep it to the programs of uv.lock and of the machine.
 uv run --locked python -m nuitka \
   --mode="${MODE}" \
   --output-filename="${NAME}" \
@@ -24,7 +27,8 @@ uv run --locked python -m nuitka \
   --lto=no \
   --report=nuitka-report.xml \
   --remove-output \
-  --assume-yes-for-downloads \
+  --disable-cache=ccache \
+  --experimental=force-dependencies-pefile \
   "src/${NAME//-/_}/cli.py"
 
 # The licenses go into the folder, or beside a portable file
