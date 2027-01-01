@@ -65,3 +65,12 @@ def test_licenses(mode: str, path: str, tmp_path: Path) -> None:
     _, notices = run_build(tmp_path, "ice", mode)
 
     assert notices[-1] == path
+
+
+def test_downloads(tmp_path: Path) -> None:
+    """Test Nuitka is told to do without the programs that it would fetch."""
+    nuitka, _ = run_build(tmp_path, "ice")
+
+    assert "--disable-cache=ccache" in nuitka
+    assert "--experimental=force-dependencies-pefile" in nuitka
+    assert "--assume-yes-for-downloads" not in nuitka
