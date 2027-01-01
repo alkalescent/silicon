@@ -9,9 +9,19 @@ NAME=$(uv run --locked python -c \
 
 MODE="${MODE:-standalone}"
 
+# Rich imports Pygments to color code, which this program never prints, and
+# Nuitka then compiles all of its lexers and styles, more than 300 modules. Left
+# are the lists of both and the lexer for Python, which a traceback uses.
+# Nuitka turns link-time optimization on by itself for a program this small,
+# and the compiler would then need more memory and time.
 uv run --locked python -m nuitka \
   --mode="${MODE}" \
   --output-filename="${NAME}" \
+  --nofollow-import-to='pygments.lexers.[!_p]*' \
+  --nofollow-import-to='pygments.lexers.p[!y]*' \
+  --nofollow-import-to='pygments.lexers._[!m]*' \
+  --nofollow-import-to='pygments.styles.[!_]*' \
+  --lto=no \
   --report=nuitka-report.xml \
   --remove-output \
   --assume-yes-for-downloads \
