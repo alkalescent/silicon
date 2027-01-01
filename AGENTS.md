@@ -34,7 +34,7 @@ make format            # auto-fix lint + format
 
 - `src/silicon/`: core CLI module (Greeter, CLI app)
 - `tests/`: pytest unit tests and smoke tests
-- `scripts/`: utility scripts (build, QR codes)
+- `scripts/`: utility scripts (build, QR codes, version)
 - `pyproject.toml`: project config, dependencies, and tool settings
 - `Makefile`: build/test/lint commands
 
